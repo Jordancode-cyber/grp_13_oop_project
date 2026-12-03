@@ -1,20 +1,11 @@
-# GROUP 13 — UCU CAMPUS VOTING AND POLLING SYSTEM
-
-**Course:** CSC2105 Object Oriented Programming  
-**Institution:** Uganda Christian University  
-**Language:** Python 3  
-**Implementation:** `group_13_voting_polling.py`
-
+#CAMPUS VOTING AND POLLING SYSTEM
 ## 1. Project overview
-
 This project is a simple object-oriented system for managing campus elections and opinion polls. An administrator registers voters and manages sessions. Registered, verified voters can select one of two options once in each open session. An election announces its outcome after closing, while a poll can display vote totals while open or after closing.
 
 ### Problem statement
-
 Manual voting and polling can make it difficult to track participation, prevent repeated voting and count responses consistently. This academic prototype demonstrates how object-oriented design can organize these activities and enforce basic voting rules.
 
 ### Objectives
-
 - Register voters and reject duplicate voter IDs.
 - Allow only the assigned active administrator to manage sessions and registration.
 - Open and close sessions in the correct order.
@@ -23,20 +14,7 @@ Manual voting and polling can make it difficult to track participation, prevent 
 - Count votes and display appropriate election and poll results.
 - Demonstrate encapsulation, abstraction, inheritance, code reusability, polymorphism and testing using basic Python.
 
-## 2. How to run
-
-No external libraries, database or graphical interface are required. Install Python 3, place this README and `group_13_voting_polling.py` in the same project folder, and open that folder in VS Code or a terminal.
-
-```bash
-python group_13_voting_polling.py
-```
-
-On Windows, if `python` is not recognized, try `py group_13_voting_polling.py`. On systems using `python3`, use that command instead. The program runs the demonstration automatically using predefined test values; no keyboard input is necessary. `group_13_test_output.txt` is the sample output file if included in the repository.
-
 ## 3. Group member allocation
-
-The examination defines **five milestones**, each worth 20 marks. Member numbers are not milestone numbers; Member 6 is a team allocation, not a sixth examination milestone.
-
 | Member | Classes / responsibilities | Milestones demonstrated |
 |---|---|---|
 | 1 | `Admin`, `Voter` | 1, 2, 5 |
@@ -47,7 +25,6 @@ The examination defines **five milestones**, each worth 20 marks. Member numbers
 | 6 | `VotingPlatform`, `check_result()` and `main()` | 1, 2, 4, 5 |
 
 ### Class responsibilities
-
 | Class | Purpose |
 |---|---|
 | `Admin` | Holds an administrator's name and active status. |
@@ -59,83 +36,10 @@ The examination defines **five milestones**, each worth 20 marks. Member numbers
 | `OpinionPoll` | Adds a polling question and displays totals during or after polling. |
 | `VotingPlatform` | Coordinates the administrator, registered voters and registered sessions. |
 
-## 4. Milestone One — Object-Oriented Design and UML Modelling (20 marks)
-
+## 4. Milestone One: Design and UML Modelling
 ### UML class diagram
+The attributes use the names from the Python source. `+` means public, `-` means private and `#` means protected by convention. Constructors are shown as `__init__` and omit Python's implicit `self` parameter. 
 
-The Mermaid diagram below is embedded in this Markdown file and renders on GitHub. The attributes use the names from the Python source. `+` means public, `-` means private and `#` means protected by convention. Constructors are shown as `__init__` and omit Python's implicit `self` parameter. Types are descriptive rather than Python-enforced type annotations.
-
-```mermaid
-classDiagram
-    direction TB
-    class Admin {
-        -__name: str
-        -__active: bool
-        +__init__(name, active)
-        +get_name() str
-        +get_active() bool
-    }
-    class Voter {
-        -__voter_id: str
-        -__name: str
-        -__verified: bool
-        +__init__(voter_id, name, verified)
-        +get_voter_id() str
-        +get_name() str
-        +get_verified() bool
-        +set_name(name)
-    }
-    class SessionStatus {
-        +DRAFT: str$
-        +OPEN: str$
-        +CLOSED: str$
-    }
-    class Ballot {
-        -__choice: int
-        +__init__(choice)
-        +get_choice() int
-    }
-    class VotingSession {
-        -__title: str
-        #_option1: str
-        #_option2: str
-        -__admin: Admin
-        -__status: str
-        -__ballots: list
-        -__voted: list
-        +__init__(title, option1, option2, admin)
-        +get_title() str
-        +get_status() str
-        +get_admin() Admin
-        +show_options()
-        +open_session(admin) bool
-        +close_session(admin) bool
-        +cast_vote(voter, choice) bool
-        #_count_votes(choice) int
-        +get_results() bool
-    }
-    class Election {
-        -__position: str
-        +__init__(title, option1, option2, admin, position)
-        +get_position() str
-        +get_results() bool
-    }
-    class OpinionPoll {
-        -__question: str
-        +__init__(title, option1, option2, admin, question)
-        +get_question() str
-        +get_results() bool
-    }
-    class VotingPlatform {
-        -__admin: Admin
-        -__voters: list
-        -__sessions: list
-        +__init__(admin)
-        +register_voter(voter, admin) bool
-        +add_session(session, admin) bool
-        +submit_vote(session, voter, choice) bool
-        +show_results()
-    }
     VotingSession <|-- Election
     VotingSession <|-- OpinionPoll
     VotingPlatform --> "1" Admin : assigned administrator
@@ -147,25 +51,7 @@ classDiagram
     VotingSession ..> Voter : validates participant
 ```
 
-Text view for Markdown editors without Mermaid rendering:
-
-```text
-                        VotingSession
-                          /       \\
-                         /         \\
-                     Election    OpinionPoll
-
-VotingPlatform ----> Admin (one assigned administrator)
-VotingPlatform ----> Voter (zero or more registered voters)
-VotingPlatform ----> VotingSession (zero or more registered sessions)
-VotingSession -----> Admin (one assigned administrator)
-VotingSession -----> Ballot (zero or more owned ballots)
-VotingSession .....> SessionStatus (uses constants)
-VotingSession .....> Voter (checks identity and verification)
-```
-
 ### Relationships and multiplicity
-
 | Relationship | Type | Explanation |
 |---|---|---|
 | Election / OpinionPoll → VotingSession | Inheritance | Each child IS A voting session. The hollow triangle points toward the parent. |
@@ -177,9 +63,7 @@ VotingSession .....> Voter (checks identity and verification)
 | VotingSession → SessionStatus | Dependency | The session uses status constants; it does not create status objects. |
 | VotingSession → Voter | Dependency | The voter is passed to `cast_vote()` for eligibility and ID checks. The session stores voter IDs separately from ballots. |
 
-The diagram intentionally does not add a direct Voter–Ballot association because the current `Ballot` object does not store a voter reference or ID. The thank-you message is an operation output, not a separate class. The classes `BallotOption` and `VotingSystemError` are not part of this implementation.
-
-## 5. Milestone Two — Encapsulation and Abstraction (20 marks)
+##Milestone Two: Encapsulation and Abstraction
 
 Encapsulation keeps data and operations together and provides controlled access to the object's internal attributes. Python double underscores trigger name mangling (not absolute security). A single underscore indicates protected/internal use by convention.
 
@@ -193,12 +77,10 @@ def get_voter_id(self):
 
 The `Voter.set_name()` method validates a new name before storing it. `Ballot.get_choice()` permits reading a choice without providing a public setter. Abstraction is demonstrated when the caller uses `platform.submit_vote(election, v1, 1)` without needing to know how ballot records are stored or counted.
 
-## 6. Member 3 — VotingSession (source lines 95–187)
-
+##VotingSession
 This is the parent class and the shared voting engine. It covers all five milestones: class design, encapsulation/abstraction, code reusability, the common results interface and integrity rules.
 
 ### Constructor and attributes
-
 `__init__(self, title, option1, option2, admin)` validates a nonempty title and two nonempty, distinct options. It stores the title, options and assigned administrator, sets the status to DRAFT and creates two empty lists for ballots and voter IDs. Every session gets its own lists, so voting in an election does not prevent the same voter from participating in a separate poll.
 
 | Attribute | Meaning |
@@ -211,11 +93,9 @@ This is the parent class and the shared voting engine. It covers all five milest
 | `__voted` | Voter IDs used to prevent duplicate participation. |
 
 ### Session lifecycle
-
 ```text
 DRAFT -- open_session(admin) --> OPEN -- close_session(admin) --> CLOSED
 ```
-
 Voting is accepted only in OPEN. A CLOSED session cannot be reopened by this program.
 
 ### Explaining `admin != self.__admin` and `close_session()`
@@ -252,8 +132,7 @@ def close_session(self, admin):
 
 `open_session()` uses the same authorization check but requires DRAFT and changes it to OPEN.
 
-### Other methods in Member 3
-
+### Other methods
 | Method | Explanation |
 |---|---|
 | `get_title()` | Returns the stored title. |
@@ -266,7 +145,7 @@ def close_session(self, admin):
 
 The voting check `if choice != 1 and choice != 2:` means both comparisons must be True for the choice to be invalid. The expression `voter_id in self.__voted` checks if that ID has already been recorded. `append()` adds an item to the end of a list.
 
-## 7. Milestone Three — Inheritance and Code Reusability (20 marks)
+##Milestone Three: Inheritance and Code Reusability
 
 Inheritance allows a child class to reuse behavior defined in a parent class. This system demonstrates **hierarchical inheritance** because `Election` and `OpinionPoll` both inherit from `VotingSession`.
 
@@ -295,39 +174,32 @@ poll.open_session(admin)
 
 The IS-A relationship is meaningful: an Election is a VotingSession, and an OpinionPoll is a VotingSession. A VotingPlatform HAS voting sessions; it does not inherit from them.
 
-**Design risk and mitigation:** If election-specific restrictions (such as hiding results until closing) were placed in shared voting behavior, polls could inherit rules they do not need. The design keeps lifecycle and voting operations in the parent, while each child implements its own result policy. This avoids unnecessary duplication and inappropriate inherited rules. The base class is concrete, not a formal abstract base class; normal use creates only its two specialized subclasses.
 
-## 8. Milestone Four — Polymorphism and Flexible Behavior (20 marks)
+##Milestone Four: Polymorphism and Flexible Behavior
 
 Polymorphism allows different objects to respond differently to the same method call. `Election.get_results()` checks that the session is CLOSED, displays vote totals, then determines a winner, tie or no-vote outcome. `OpinionPoll.get_results()` blocks results only during DRAFT and otherwise displays the question and vote totals. Both methods override the parent `get_results()` and reuse its display through `super()`.
 
-Member 6 demonstrates polymorphism by looping through sessions:
-
+Example
 ```python
 def show_results(self):
     for session in self.__sessions:
         session.get_results()
 ```
+A new subclass with its own `get_results()` can be added without changing this loop.
 
-The same statement calls the appropriate result method depending on whether the session object is an Election or OpinionPoll. A new subclass with its own `get_results()` can be added without changing this loop.
-
-## 9. Member 6 — VotingPlatform and testing (source lines 267–412)
-
-This is the coordinator class, not a child of VotingSession. It demonstrates Milestones 1 (relationships), 2 (abstraction and encapsulation), 4 (polymorphic reporting) and 5 (registration and testing). It also uses inherited voting methods indirectly.
+##VotingPlatform and testing
+It demonstrates Milestones 1 (relationships), 2 (abstraction and encapsulation), 4 (polymorphic reporting) and 5 (registration and testing). It also uses inherited voting methods indirectly.
 
 ### Constructor
-
 ```python
 def __init__(self, admin):
     self.__admin = admin
     self.__voters = []
     self.__sessions = []
 ```
-
 It remembers the assigned administrator and creates empty lists for registered voters and sessions.
 
 ### Registration
-
 ```python
 def register_voter(self, voter, admin):
     if admin != self.__admin or admin.get_active() == False:
@@ -365,8 +237,7 @@ Example: `platform.submit_vote(election, v1, 1)` → checks registration → cal
 
 `show_results()` uses the polymorphic loop explained in Milestone Four. The main program creates objects, registers them, opens sessions, casts sample votes, tests invalid actions, closes sessions and displays results.
 
-### Testing helper
-
+### Testing
 ```python
 def check_result(test_name, actual, expected):
     if actual == expected:
@@ -375,68 +246,23 @@ def check_result(test_name, actual, expected):
         print("FAIL:", test_name, "Expected:", expected, "Actual:", actual)
 ```
 
-The helper compares what the program returned with the expected value. It prints PASS or FAIL; it does not stop execution or set a failing process exit status. `if __name__ == "__main__": main()` runs the demo when the file is executed directly, but not when imported by another Python file.
+##Milestone Five: Testing and Data Integrity
 
-## 10. Milestone Five — Testing, Data Integrity and Presentation (20 marks)
+### Sample data
 
-### Sample data in main()
-
-| Voter ID | Name | Verified | Registered? |
+| Voter ID | Verified | Registered? |
 |---|---|---|---|
-| V01 | Alice | Yes | Yes |
-| V02 | Brian | Yes | Yes |
-| V03 | Carol | No | Yes |
-| V04 | David | Yes | Yes |
-| V05 | Esther | Yes | No |
-| V01 | Grace | Yes | No — duplicate ID |
+| V01 | Yes | Yes |
+| V02 | Yes | Yes |
+| V03 | No | Yes |
+| V04 | Yes | Yes |
+| V05 | Yes | No |
+| V01 | Yes | No — duplicate ID |
 
 Assigned admin: Election Officer. Other admin: Another Officer. Election: Guild Election, President, 1 = Sarah, 2 = John. Poll: Sports Poll, question “Which sport do you prefer?”, 1 = Football, 2 = Netball.
 
-### Selected automated test cases
 
-| Test | Expected |
-|---|---|
-| Register Alice | True |
-| Register Grace with Alice's ID | False |
-| Other administrator registers a voter | False |
-| Add the same poll twice | False |
-| Vote before opening | False |
-| Close a draft session | False |
-| Other administrator opens or closes session | False |
-| Open valid draft session | True |
-| Open already open session | False |
-| Vote for option 1 in open session | True |
-| Vote twice in same session | False |
-| Select option 3 | False |
-| Unverified Carol votes | False |
-| Unregistered Esther votes | False |
-| Alice votes in a different open session | True |
-| Display election results while OPEN | False |
-| Display poll results while OPEN | True |
-| Close open sessions | True |
-| Vote after closing or reopen closed session | False |
-| Count Sarah / John votes | 2 / 1 |
-| Count Football / Netball votes | 2 / 1 |
-
-Verification: the current Python file was executed when preparing this README. It printed **37 PASS and 0 FAIL** messages. Three additional constructor examples are commented out in `main()`; run them individually to see the expected `ValueError`. They are not counted among the 37 checks.
-
-```text
-Guild Election
-Sarah : 2
-John : 1
-Position: President
-Winner: Sarah
-Question: Which sport do you prefer?
-Sports Poll
-Football : 2
-Netball : 1
-```
-
-### Presentation guide
-
-Explain the problem and classes, show the UML and multiplicities, demonstrate private attributes and public methods, explain hierarchical inheritance and the design risk, demonstrate polymorphism with live poll versus sealed election results, then run the tests and interpret the output. Each member should be able to explain their own class and how it interacts with other members' code.
-
-## 11. Design assumptions and limitations
+##Design assumptions and limitations
 
 - Each session has exactly two distinct options and one selection per registered verified voter. One assigned active administrator manages the platform.
 - Data exists only in memory. No database, login/authentication, cryptography, interactive menu or persistent audit trail is implemented.
@@ -446,7 +272,6 @@ Explain the problem and classes, show the UML and multiplicities, demonstrate pr
 - The UML documents the existing implementation and does not introduce new classes. The source code was not modified for this README. The examination also requires presentation and project documentation; prepare and submit those according to the lecturer's instructions.
 
 ## 12. Conclusion
-
 The project uses a simple campus scenario to illustrate how classes, object relationships, encapsulation, abstraction, inheritance, polymorphism and basic integrity checks work together. `VotingSession` provides reusable behavior, `Election` and `OpinionPoll` specialize it, and `VotingPlatform` coordinates the system.
 
 
