@@ -187,7 +187,7 @@ class VotingPlatform:
                 print("Voter ID already registered.")
                 return False
         self.__voters.append(voter)
-        print("Registered voter:", voter.get_name())
+        print("Registered voter:", voter.get_voter_id())
         return True
 
     def add_session(self, session, admin):
@@ -226,14 +226,13 @@ def check_result(test_name, actual, expected):
 
 
 def main():
-    print("GROUP 13 - CAMPUS VOTING AND POLLING SYSTEM")
+    print("CAMPUS VOTING AND POLLING SYSTEM")
 
     admin = Admin("Election Officer")
     other_admin = Admin("Another Officer")
     inactive_admin = Admin("Suspended Officer", active=False)
     platform = VotingPlatform(admin)
 
-    # Tuned to match Voter(voter_id, verified=True)
     v1 = Voter("V01", verified=True)
     v2 = Voter("V02", verified=True)
     v3 = Voter("V03", verified=False)
